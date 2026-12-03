@@ -1,0 +1,20 @@
+- name: Install my tools and create deploy user
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install required tools
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - htop
+        state: present
+        update_cache: true
+
+    - name: Create deploy user
+      ansible.builtin.user:
+        name: deploy
+        state: present
+        create_home: true
+        shell: /bin/bash

@@ -1,11 +1,14 @@
 # DevOps Course - Homework
 
-All my homework for the DevOps course, one folder per assignment.
+All my homework for the DevOps course, one folder per assignment, in the order the lessons ran.
 
-| # | Homework | Live links | Folder |
-|---|----------|-----------|--------|
-| 01 | Cloudflare Pages + Worker - DevOps course website & API | [Pages site](https://devops-homework.pages.dev) / [Worker API](https://devops-path-api.arshakpaskevichyan.workers.dev) | [`01-cloudflare-pages`](01-cloudflare-pages/) |
-| 02 | Virtualization - Ubuntu 24.04 in VirtualBox | - | _coming next_ |
+| # | Homework | Status | Live links | Folder |
+|---|----------|--------|-----------|--------|
+| 01 | Cloudflare Pages + Worker - DevOps course website & API | Done | [Pages site](https://devops-homework.pages.dev) / [Worker API](https://devops-path-api.arshakpaskevichyan.workers.dev) | [`01-cloudflare-pages`](01-cloudflare-pages/) |
+| 02 | Virtualization - Ubuntu 24.04 in VirtualBox | Writeup, screenshots pending | - | [`02-virtualization`](02-virtualization/) |
+| 03 | Ansible basics - ad-hoc commands and first playbooks | Done | - | [`03-ansible-basics`](03-ansible-basics/) |
+| 04 | Docker images - write a Dockerfile, build, push to Docker Hub | Images written, push pending | - | [`04-docker-images`](04-docker-images/) |
+| 05 | Ansible roles + Docker intro | In progress | - | [`05-ansible-roles-docker`](05-ansible-roles-docker/) |
 
 ---
 
@@ -40,13 +43,31 @@ More screenshots: [topic page](01-cloudflare-pages/docs/screenshot-topic.png) / 
 
 ## Environment
 
-Windows 11 Home, AMD64 (Intel Core Ultra 7 155U, 15.5 GB RAM) / Node.js 24 / VirtualBox 7.2.22 / WSL 2 (Ubuntu)
+| Layer | What I use |
+|---|---|
+| Host | Windows 11 Home, AMD64 (Intel Core Ultra 7 155U, 15.5 GB RAM) |
+| Node.js | 24 |
+| Virtualization | VirtualBox 7.2.22, WSL 2 (Ubuntu 24.04.5 LTS) |
+| Ansible | `ansible` 14.6.0 / `ansible-core` 2.21.6, installed with pipx inside WSL |
+| Cloud | AWS CLI 2.43.0, EC2 in eu-north-1 |
+
+Everything from homework 03 onwards runs **inside WSL**, not from PowerShell - Ansible has no
+Windows control node.
 
 ## Repository layout
 
 ```
 devops-homework/
-|-- README.md                <- this file
-|-- 01-cloudflare-pages/     <- homework 01
-`-- 02-.../                  <- next homework
+|-- README.md                  <- this file
+|-- 01-cloudflare-pages/       <- website + Worker
+|-- 02-virtualization/         <- Ubuntu in VirtualBox
+|-- 03-ansible-basics/         <- ad-hoc commands + playbooks 01-05
+|-- 04-docker-images/          <- Dockerfiles, Docker Hub push
+`-- 05-ansible-roles-docker/   <- roles, Galaxy, Docker CLI, theory answers
 ```
+
+## A note on secrets
+
+No keys or passwords are committed. `.gitignore` covers `*.pem`, `*.key`, `.env*` and vault
+password files; the SSH key for the EC2 instances lives at `~/.ssh/ansible-lesson.pem` on the
+control node and is referenced only by path.

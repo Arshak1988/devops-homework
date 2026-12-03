@@ -1,0 +1,17 @@
+- name: Update Nginx
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Upgrade Nginx to latest
+      ansible.builtin.apt:
+        name: nginx
+        state: latest
+        update_cache: true
+      notify: Restart Nginx
+
+  handlers:
+    - name: Restart Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted

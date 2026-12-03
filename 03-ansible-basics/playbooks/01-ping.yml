@@ -1,0 +1,16 @@
+- name: Check that Ansible can reach every server
+  hosts: web
+  gather_facts: false
+
+  tasks:
+    - name: Ping
+      ansible.builtin.ping:
+
+    - name: Get uptime
+      ansible.builtin.command: uptime
+      register: up
+      changed_when: false
+
+    - name: Print uptime
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} -> {{ up.stdout }}"

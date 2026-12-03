@@ -7,6 +7,23 @@ dist/
 .env.*
 .dev.vars
 
+# SSH keys / Ansible vault passwords
+*.pem
+*.key
+*.ppk
+.vault_pass
+vault-password*
+.vault-password*
+
+# Ansible
+*.retry
+.ansible/
+
+# VM images
+*.iso
+*.vdi
+*.vbox-prev
+
 # Cloudflare / tooling caches
 .wrangler/
 
